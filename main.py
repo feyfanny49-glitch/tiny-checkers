@@ -21,6 +21,9 @@ for i in range(32):
 D={1:(0,1),-1:(2,3)}
 L={'.':0,'b':1,'B':2,'w':-1,'W':-2}
 A=[0,0,2,5,9,15,26,0]
+def Y(i):
+ r=i>>2
+ return 6-abs(7-2*r)//2-abs(7-2*((i&3)*2+(r&1)))//2
 def J(b,c,i,p,t,s,o):
  a=0
  for d in (range(4) if p*p==4 else D[c]):
@@ -83,9 +86,9 @@ def E(b):
   if p:
    n+=1
    if p==1:s+=100+A[i>>2]
-   elif p==2:s+=160+3-abs(7-2*(i>>2))//2
+   elif p==2:s+=160+Y(i)
    elif p==-1:s-=100+A[(31-i)>>2]
-   else:s-=160+3-abs(7-2*(i>>2))//2
+   else:s-=160+Y(i)
  if b[0]==1:s+=6
  if b[3]==1:s+=6
  if b[28]==-1:s-=6
